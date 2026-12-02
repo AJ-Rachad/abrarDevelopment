@@ -1,0 +1,120 @@
+---
+import type { Locale, Dict } from '../i18n/types';
+import { LOCALES, localePath } from '../i18n';
+import { COMPANY_INFO } from '../data/projects';
+import BrandLogo from './BrandLogo.astro';
+
+interface Props {
+  locale: Locale;
+  dict: Dict;
+}
+
+const { locale, dict } = Astro.props;
+---
+
+<header
+  id="site-header"
+  class="fixed top-0 inset-x-0 z-50 border-b border-white/10 bg-midnight/30 text-white backdrop-blur-md transition-all duration-500"
+>
+  <div class="mx-auto flex h-20 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+    <a href="#top" class="flex items-center focus:outline-none" aria-label="Abrar Development">
+      <BrandLogo id="header-logo" class="h-9 sm:h-11 w-auto transition-colors duration-300" />
+    </a>
+
+    <!-- Desktop Navigation -->
+    <nav class="hidden lg:flex items-center gap-7 text-[11px] font-medium uppercase tracking-label tracking-[0.18em]" aria-label="Navigation">
+      <a href="#manifesto" class="py-2 opacity-85 hover:opacity-100 transition-opacity">{dict.nav.about}</a>
+      <a href="#projets" class="py-2 opacity-85 hover:opacity-100 transition-opacity">{dict.nav.projects}</a>
+      <a href="#ecosystems" class="py-2 opacity-85 hover:opacity-100 transition-opacity">{dict.nav.lifestyle}</a>
+      <a href="#heritage" class="py-2 opacity-85 hover:opacity-100 transition-opacity">{dict.nav.heritage}</a>
+      <a href="#news" class="py-2 opacity-85 hover:opacity-100 transition-opacity">{dict.nav.news}</a>
+      <a href="#contact" class="py-2 opacity-85 hover:opacity-100 transition-opacity">{dict.nav.contact}</a>
+    </nav>
+
+    <!-- Right Controls -->
+    <div class="flex items-center gap-2 sm:gap-3">
+      <a
+        href={COMPANY_INFO.phoneHref}
+        class="hidden xl:inline-flex items-center gap-2 rounded-full border border-current/20 px-3.5 py-1.5 text-xs font-medium tracking-wider opacity-90 hover:opacity-100 transition"
+      >
+        <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z" />
+        </svg>
+        <span dir="ltr">{dict.nav.phoneLabel}</span>
+      </a>
+
+      <!-- Language Switcher -->
+      <div class="flex items-center rounded-full border border-current/20 p-0.5 text-[11px] font-semibold">
+        {LOCALES.map((loc) => (
+          <a
+            href={localePath(loc.code)}
+            data-lang-link={loc.code}
+            data-lang-active={locale === loc.code ? 'true' : 'false'}
+            class:list={[
+              'rounded-full px-2.5 py-1 transition-all',
+              locale === loc.code
+                ? 'bg-white text-navy shadow-xs'
+                : 'opacity-75 hover:opacity-100',
+            ]}
+            aria-label={loc.native}
+          >
+            {loc.label}
+          </a>
+        ))}
+      </div>
+
+      <!-- Mobile Hamburger -->
+      <button
+        id="mobile-menu-toggle"
+        type="button"
+        class="lg:hidden rounded-full border border-current/25 p-2.5 transition"
+        aria-label={dict.nav.menuOpen}
+        aria-expanded="false"
+      >
+        <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 7.5h16.5M3.75 12h16.5m-10.5 4.5h10.5" />
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Mobile Drawer -->
+<div
+  id="mobile-drawer"
+  class="fixed inset-0 z-[60] hidden flex-col justify-between bg-midnight p-6 text-white lg:hidden"
+  aria-hidden="true"
+>
+  <div class="flex items-center justify-between">
+    <BrandLogo class="h-9 w-auto text-white" />
+    <button
+      id="mobile-menu-close"
+      type="button"
+      class="rounded-full border border-white/25 p-2.5 text-white"
+      aria-label={dict.nav.menuClose}
+    >
+      <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+      </svg>
+    </button>
+  </div>
+
+  <nav class="flex flex-col gap-4 font-display text-3xl">
+    <a href="#manifesto" class="mobile-nav-link border-b border-white/10 pb-3">{dict.nav.about}</a>
+    <a href="#projets" class="mobile-nav-link border-b border-white/10 pb-3">{dict.nav.projects}</a>
+    <a href="#ecosystems" class="mobile-nav-link border-b border-white/10 pb-3">{dict.nav.lifestyle}</a>
+    <a href="#heritage" class="mobile-nav-link border-b border-white/10 pb-3">{dict.nav.heritage}</a>
+    <a href="#news" class="mobile-nav-link border-b border-white/10 pb-3">{dict.nav.news}</a>
+    <a href="#contact" class="mobile-nav-link pb-3">{dict.nav.contact}</a>
+  </nav>
+
+  <div class="flex flex-col gap-3">
+    <a
+      href={COMPANY_INFO.phoneHref}
+      dir="ltr"
+      class="rounded-xl border border-white/20 py-3 text-center text-sm tracking-wider text-white"
+    >
+      {dict.nav.phoneLabel}
+    </a>
+  </div>
+</div>

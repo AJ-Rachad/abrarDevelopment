@@ -1,0 +1,196 @@
+---
+import { Picture } from 'astro:assets';
+import type { Dict } from '../i18n/types';
+import hillsNight from '../assets/renders/chrifia-hills-night.png';
+import squarePool from '../assets/renders/chrifia-square-pool.jpg';
+import yacoubFacade from '../assets/renders/yacoub-facade.png';
+import { PROJECT_URLS } from '../data/projects';
+
+interface Props {
+  dict: Dict;
+}
+
+const { dict } = Astro.props;
+
+const slides = [
+  {
+    id: 'chrifia-hills',
+    label: 'Chrifia Hills',
+    city: dict.projects.items['chrifia-hills'].city,
+    image: hillsNight,
+    alt: 'Chrifia Hills Marrakech',
+  },
+  {
+    id: 'chrifia-square',
+    label: 'Chrifia Square',
+    city: dict.projects.items['chrifia-square'].city,
+    image: squarePool,
+    alt: 'Chrifia Square Marrakech',
+  },
+  {
+    id: 'yacoub',
+    label: 'Yacoub B&L',
+    city: dict.projects.items['yacoub'].city,
+    image: yacoubFacade,
+    alt: 'Yacoub Business & Living Casablanca',
+  },
+];
+---
+
+<section
+  id="top"
+  data-scene="#0B1734"
+  data-scene-fg="#FFFFFF"
+  class="relative flex min-h-screen flex-col justify-between overflow-hidden bg-midnight pt-24 pb-8 text-white"
+>
+  <!-- Background Render Sequence -->
+  <div id="hero-slides" class="pointer-events-none absolute inset-0 z-0">
+    {slides.map((s, idx) => (
+      <div
+        class:list={[
+          'hero-slide absolute inset-0 transition-opacity duration-1000',
+          idx === 0 ? 'opacity-100' : 'opacity-0',
+        ]}
+        data-hero-slide={idx}
+      >
+        <Picture
+          src={s.image}
+          alt={s.alt}
+          formats={['avif', 'webp']}
+          widths={[768, 1440, 2200]}
+          sizes="100vw"
+          loading={idx === 0 ? 'eager' : 'lazy'}
+          fetchpriority={idx === 0 ? 'high' : 'auto'}
+          class="hero-slide-img h-full w-full object-cover"
+        />
+        <div class="absolute inset-0 bg-gradient-to-b from-midnight/75 via-midnight/45 to-midnight/90"></div>
+        <div class="absolute inset-0 bg-gradient-to-r from-midnight/80 via-midnight/25 to-transparent"></div>
+      </div>
+    ))}
+  </div>
+
+  <!-- Editorial Headline -->
+  <div class="relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col justify-center px-4 py-8 sm:px-6 lg:px-8">
+    <div class="max-w-4xl">
+      <div class="mb-6 inline-flex items-center gap-3 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 backdrop-blur-md">
+        <span class="h-1.5 w-1.5 rounded-full bg-white"></span>
+        <span class="tracking-label text-[11px] font-medium uppercase tracking-[0.26em] text-sky">
+          {dict.hero.kicker}
+        </span>
+      </div>
+
+      <h1 id="hero-headline" class="font-display text-5xl font-light leading-[1.03] tracking-tight text-white sm:text-7xl lg:text-[5.5rem]">
+        {dict.hero.titleLines.map((line, i) => (
+          <span class:list={['block overflow-hidden', i === 2 && 'italic text-sky']}>
+            <span class="hero-line inline-block">{line}</span>
+          </span>
+        ))}
+      </h1>
+
+      <p class="mt-6 max-w-2xl text-base font-light leading-relaxed text-white/85 sm:text-lg">
+        {dict.hero.subtitle}
+      </p>
+
+      <div class="mt-8 flex flex-wrap items-center gap-4">
+        <a
+          href="#projets"
+          class="inline-flex items-center gap-3 rounded-full bg-white px-7 py-3.5 text-xs font-semibold uppercase tracking-label tracking-[0.18em] text-navy shadow-xl transition hover:bg-mist"
+        >
+          <span>{dict.hero.ctaPrimary}</span>
+          <span aria-hidden="true">↓</span>
+        </a>
+        <a
+          href="#heritage"
+          class="inline-flex items-center gap-3 rounded-full border border-white/30 bg-white/10 px-7 py-3.5 text-xs font-medium uppercase tracking-label tracking-[0.18em] text-white backdrop-blur-md transition hover:bg-white/20"
+        >
+          <span>{dict.hero.ctaSecondary}</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Slide Index Ticker -->
+    <div class="mt-10 flex flex-wrap items-center justify-between gap-6">
+      <div class="flex items-center gap-5 sm:gap-8">
+        {slides.map((s, idx) => (
+          <button
+            type="button"
+            data-hero-tab={idx}
+            class="group text-start focus:outline-none"
+          >
+            <div class="flex items-center gap-2 text-xs uppercase tracking-wider">
+              <span class:list={['font-display text-base', idx === 0 ? 'text-white' : 'text-white/50']}>
+                0{idx + 1}
+              </span>
+              <span class:list={['hidden sm:inline', idx === 0 ? 'font-medium text-white' : 'text-white/60']}>
+                {s.label}
+              </span>
+            </div>
+            <div class="mt-2 h-0.5 w-14 overflow-hidden rounded-full bg-white/20 sm:w-28">
+              <div class:list={['hero-tab-bar h-full bg-white transition-all duration-300', idx === 0 ? 'w-full' : 'w-0']}></div>
+            </div>
+          </button>
+        ))}
+      </div>
+
+      <a href="#manifesto" class="hidden sm:inline-flex items-center gap-2 text-[11px] uppercase tracking-label tracking-[0.22em] text-white/70 hover:text-white">
+        <span>{dict.hero.scroll}</span>
+        <span aria-hidden="true">↓</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Floating Architectural Property Finder Bar -->
+  <div class="relative z-20 mx-auto mt-4 w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+    <form
+      id="hero-finder-form"
+      data-urls={JSON.stringify(PROJECT_URLS)}
+      class="grid grid-cols-1 items-end gap-3 rounded-2xl border border-white/25 bg-white/95 p-4 text-navy shadow-2xl backdrop-blur-xl sm:grid-cols-2 lg:grid-cols-12 lg:p-5"
+    >
+      <div class="lg:col-span-3">
+        <label for="finder-city" class="mb-1.5 block text-[10px] font-semibold uppercase tracking-label tracking-[0.2em] text-slate">
+          {dict.hero.finder.cityLabel}
+        </label>
+        <select id="finder-city" class="w-full rounded-xl border border-navy/15 bg-mist px-3.5 py-2.5 text-sm font-medium text-navy focus:border-navy focus:outline-none">
+          <option value="all">{dict.hero.finder.cityAll}</option>
+          <option value="marrakech">Marrakech</option>
+          <option value="casablanca">Casablanca</option>
+        </select>
+      </div>
+
+      <div class="lg:col-span-3">
+        <label for="finder-type" class="mb-1.5 block text-[10px] font-semibold uppercase tracking-label tracking-[0.2em] text-slate">
+          {dict.hero.finder.typeLabel}
+        </label>
+        <select id="finder-type" class="w-full rounded-xl border border-navy/15 bg-mist px-3.5 py-2.5 text-sm font-medium text-navy focus:border-navy focus:outline-none">
+          <option value="all">{dict.hero.finder.typeAll}</option>
+          <option value="villas">{dict.hero.finder.typeVillas}</option>
+          <option value="apartments">{dict.hero.finder.typeApartments}</option>
+          <option value="offices">{dict.hero.finder.typeOffices}</option>
+        </select>
+      </div>
+
+      <div class="lg:col-span-4">
+        <label for="finder-project" class="mb-1.5 block text-[10px] font-semibold uppercase tracking-label tracking-[0.2em] text-slate">
+          {dict.hero.finder.projectLabel}
+        </label>
+        <select id="finder-project" class="w-full rounded-xl border border-navy/15 bg-mist px-3.5 py-2.5 text-sm font-medium text-navy focus:border-navy focus:outline-none">
+          <option value="all">{dict.hero.finder.projectAll}</option>
+          <option value="chrifia-hills">Chrifia Hills — Marrakech</option>
+          <option value="chrifia-square">Chrifia Square — Marrakech</option>
+          <option value="yacoub-living">Yacoub Living — Casablanca</option>
+          <option value="yacoub-business">Yacoub Business — Casablanca</option>
+        </select>
+      </div>
+
+      <div class="lg:col-span-2">
+        <button
+          type="submit"
+          class="flex w-full items-center justify-center gap-2 rounded-xl bg-navy px-5 py-3 text-xs font-semibold uppercase tracking-label tracking-[0.18em] text-white transition hover:bg-midnight"
+        >
+          <span>{dict.hero.finder.submit}</span>
+          <span aria-hidden="true">↗</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</section>

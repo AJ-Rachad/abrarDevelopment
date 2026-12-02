@@ -1,0 +1,57 @@
+---
+import type { Dict } from '../i18n/types';
+
+interface Props {
+  dict: Dict;
+}
+
+const { dict } = Astro.props;
+const words = dict.manifesto.text.split(' ');
+const highlights = new Set(dict.manifesto.highlightWords.map((w) => w.toLowerCase()));
+---
+
+<section
+  id="manifesto"
+  data-scene="#FFFFFF"
+  data-scene-fg="#1B1B37"
+  class="relative bg-white py-24 text-navy lg:py-36"
+>
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 gap-10 lg:grid-cols-12">
+      <div class="lg:col-span-3">
+        <span class="tracking-label text-xs font-semibold uppercase tracking-[0.24em] text-slate">
+          {dict.manifesto.eyebrow}
+        </span>
+        <p class="mt-3 text-xs font-medium text-navy/60">
+          {dict.manifesto.since}
+        </p>
+        <div class="mt-6 h-px w-12 bg-navy/20"></div>
+      </div>
+
+      <div class="lg:col-span-9">
+        <p
+          id="manifesto-text"
+          class="font-display text-3xl font-light leading-[1.28] text-navy sm:text-4xl lg:text-5xl"
+        >
+          {words.map((word) => {
+            const isHighlighted = highlights.has(word.toLowerCase());
+            return (
+              <span
+                class:list={[
+                  'manifesto-word inline-block me-[0.24em]',
+                  isHighlighted && 'italic font-normal text-midnight',
+                ]}
+              >
+                {word}
+              </span>
+            );
+          })}
+        </p>
+
+        <p class="mt-10 max-w-2xl text-base font-light leading-relaxed text-slate sm:text-lg">
+          {dict.manifesto.sub}
+        </p>
+      </div>
+    </div>
+  </div>
+</section>

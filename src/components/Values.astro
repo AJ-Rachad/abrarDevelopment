@@ -1,0 +1,53 @@
+---
+import type { Dict } from '../i18n/types';
+
+interface Props {
+  dict: Dict;
+}
+
+const { dict } = Astro.props;
+---
+
+<section
+  id="values"
+  data-scene="#FFFFFF"
+  data-scene-fg="#1B1B37"
+  class="bg-white py-24 text-navy lg:py-32"
+>
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+      <div class="max-w-2xl">
+        <span class="tracking-label text-xs font-semibold uppercase tracking-[0.25em] text-slate">
+          {dict.values.eyebrow}
+        </span>
+        <h2 class="mt-3 font-display text-4xl font-light text-navy sm:text-5xl">
+          {dict.values.title}
+        </h2>
+      </div>
+      <p class="max-w-md text-sm font-light text-slate sm:text-base">
+        {dict.values.sub}
+      </p>
+    </div>
+
+    <div class="mt-14 divide-y divide-navy/15 border-y border-navy/15">
+      {dict.values.items.map((item, idx) => (
+        <details class="group py-6" open={idx === 0}>
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-6">
+            <div class="flex items-baseline gap-6">
+              <span class="font-display text-2xl text-slate">{item.num}</span>
+              <h3 class="font-display text-3xl font-normal text-navy transition group-hover:text-midnight sm:text-4xl">
+                {item.title}
+              </h3>
+            </div>
+            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-navy/20 text-lg transition-transform duration-300 group-open:rotate-45">
+              +
+            </span>
+          </summary>
+          <p class="mt-4 max-w-2xl ps-12 text-sm font-light leading-relaxed text-slate sm:text-base">
+            {item.desc}
+          </p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

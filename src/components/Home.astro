@@ -1,0 +1,45 @@
+---
+import type { Locale } from '../i18n/types';
+import { getDict } from '../i18n';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Preloader from './Preloader.astro';
+import Header from './Header.astro';
+import Hero from './Hero.astro';
+import Manifesto from './Manifesto.astro';
+import Figures from './Figures.astro';
+import Projects from './Projects.astro';
+import EcosystemsAndSimulator from './EcosystemsAndSimulator.astro';
+import Heritage from './Heritage.astro';
+import Values from './Values.astro';
+import President from './President.astro';
+import Media from './Media.astro';
+import Contact from './Contact.astro';
+import Footer from './Footer.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const dict = getDict(locale);
+---
+
+<BaseLayout locale={locale}>
+  <Preloader />
+  <Header locale={locale} dict={dict} />
+
+  <main id="main-content">
+    <Hero dict={dict} />
+    <Manifesto dict={dict} />
+    <Figures dict={dict} />
+    <Projects dict={dict} locale={locale} />
+    <EcosystemsAndSimulator dict={dict} locale={locale} />
+    <Heritage dict={dict} />
+    <Values dict={dict} />
+    <President dict={dict} />
+    <Media dict={dict} />
+    <Contact dict={dict} locale={locale} />
+  </main>
+
+  <Footer dict={dict} locale={locale} />
+</BaseLayout>

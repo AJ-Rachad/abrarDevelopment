@@ -1,0 +1,20 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BrandLogo from '../components/BrandLogo.astro';
+---
+
+<BaseLayout locale="fr">
+  <main class="flex min-h-screen flex-col items-center justify-center bg-midnight px-6 text-center text-white">
+    <BrandLogo class="h-12 w-auto text-white" />
+    <h1 class="mt-10 font-display text-6xl font-light sm:text-8xl">404</h1>
+    <p class="mt-4 max-w-md text-sm font-light text-white/75">
+      Cette page n’est plus disponible. Retrouvez tous nos programmes immobiliers sur notre page d’accueil.
+    </p>
+    <a
+      href={import.meta.env.BASE_URL}
+      class="mt-8 rounded-full bg-white px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.18em] text-navy transition hover:bg-mist"
+    >
+      Retour à l’accueil
+    </a>
+  </main>
+</BaseLayout>

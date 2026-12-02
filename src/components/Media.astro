@@ -1,0 +1,149 @@
+---
+import { Picture } from 'astro:assets';
+import type { Dict } from '../i18n/types';
+import { PROJECT_URLS } from '../data/projects';
+import hillsDay from '../assets/renders/chrifia-hills-day.webp';
+import yacoubTerrace from '../assets/renders/yacoub-living-terrace.webp';
+import hillsInterior from '../assets/renders/chrifia-hills-interior.png';
+
+interface Props {
+  dict: Dict;
+}
+
+const { dict } = Astro.props;
+const articleImages = [hillsDay, yacoubTerrace, hillsInterior];
+---
+
+<section
+  id="news"
+  data-scene="#F4F7FA"
+  data-scene-fg="#1B1B37"
+  class="border-t border-navy/10 bg-mist py-24 text-navy lg:py-32"
+>
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+      <div>
+        <span class="tracking-label text-xs font-semibold uppercase tracking-[0.25em] text-slate">
+          {dict.news.eyebrow}
+        </span>
+        <h2 class="mt-3 font-display text-4xl font-light text-navy sm:text-5xl">
+          {dict.news.title}
+        </h2>
+      </div>
+      <p class="max-w-md text-sm font-light text-slate sm:text-base">
+        {dict.news.sub}
+      </p>
+    </div>
+
+    <div class="mt-14 grid grid-cols-1 gap-8 md:grid-cols-3">
+      {dict.news.articles.map((art, idx) => (
+        <article class="group flex flex-col overflow-hidden rounded-3xl border border-navy/10 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
+          <div class="relative aspect-[16/10] overflow-hidden cursor-pointer" data-open-article={idx}>
+            <Picture
+              src={articleImages[idx]}
+              alt={art.title}
+              formats={['avif', 'webp']}
+              widths={[480, 900]}
+              sizes="(max-width: 767px) 100vw, 33vw"
+              class="news-card-img h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-midnight/50 via-transparent to-transparent"></div>
+            <span class="absolute top-4 start-4 rounded-full bg-midnight/85 px-3 py-1 text-[10px] font-semibold uppercase tracking-label tracking-[0.16em] text-white backdrop-blur-md">
+              {art.tag}
+            </span>
+          </div>
+
+          <div class="flex flex-1 flex-col justify-between p-7">
+            <div>
+              <div class="mb-3 flex items-center justify-between text-[11px] font-medium uppercase tracking-label tracking-[0.16em] text-slate">
+                <span>{art.date}</span>
+                <span>{art.readTime}</span>
+              </div>
+
+              <h3 class="font-display text-2xl font-medium leading-snug text-navy transition-colors group-hover:text-midnight">
+                {art.title}
+              </h3>
+              <p class="mt-3 text-sm font-light leading-relaxed text-slate">
+                {art.excerpt}
+              </p>
+
+              <div class="mt-4 flex flex-wrap gap-1.5">
+                {art.highlights.map((h) => (
+                  <span class="rounded-full border border-navy/10 bg-mist px-2.5 py-1 text-[11px] font-medium text-navy/80">
+                    {h}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            <div class="mt-6 border-t border-navy/10 pt-4">
+              <button
+                type="button"
+                data-open-article={idx}
+                class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-label tracking-[0.16em] text-navy transition group-hover:gap-3 group-hover:text-midnight"
+              >
+                <span>{dict.news.readMore}</span>
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- Editorial Reader Modal -->
+<dialog
+  id="article-dialog"
+  data-articles={JSON.stringify(dict.news.articles)}
+  data-urls={JSON.stringify(PROJECT_URLS)}
+  data-highlights-label={dict.news.highlightsLabel}
+  class="m-auto w-[92vw] max-w-2xl overflow-hidden rounded-3xl border border-navy/15 bg-white p-0 text-navy shadow-2xl backdrop:bg-midnight/80 backdrop:backdrop-blur-sm"
+>
+  <div class="relative h-56 w-full overflow-hidden bg-midnight sm:h-64">
+    <img id="article-dialog-img" src="" alt="" class="h-full w-full object-cover" />
+    <div class="absolute inset-0 bg-gradient-to-t from-midnight/70 via-transparent to-midnight/20"></div>
+    <button
+      id="article-dialog-close"
+      type="button"
+      class="absolute top-4 end-4 rounded-full border border-white/30 bg-midnight/75 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider text-white backdrop-blur-md transition hover:bg-white hover:text-navy"
+    >
+      {dict.news.close}
+    </button>
+    <span
+      id="article-dialog-tag"
+      class="absolute bottom-4 start-6 rounded-full border border-white/25 bg-midnight/80 px-3 py-1 text-[10px] font-semibold uppercase tracking-label tracking-[0.18em] text-white backdrop-blur-md"
+    ></span>
+  </div>
+
+  <div class="max-h-[60vh] overflow-y-auto p-6 sm:p-9">
+    <div class="flex items-center gap-4 text-[11px] font-semibold uppercase tracking-label tracking-[0.18em] text-slate">
+      <span id="article-dialog-date"></span>
+      <span>•</span>
+      <span id="article-dialog-read"></span>
+    </div>
+
+    <h3 id="article-dialog-title" class="mt-2 font-display text-3xl font-medium leading-tight text-navy sm:text-4xl"></h3>
+
+    <div id="article-dialog-highlights" class="mt-5 rounded-2xl border border-navy/10 bg-mist p-4">
+      <p id="article-dialog-highlights-title" class="text-[10px] font-semibold uppercase tracking-label tracking-[0.2em] text-slate"></p>
+      <ul id="article-dialog-highlights-list" class="mt-2 flex flex-wrap gap-2"></ul>
+    </div>
+
+    <div id="article-dialog-body" class="mt-6 space-y-4 text-sm font-light leading-relaxed text-navy/85 sm:text-base"></div>
+
+    <div id="article-dialog-footer" class="mt-7 hidden border-t border-navy/10 pt-5">
+      <a
+        id="article-dialog-cta"
+        href="#"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-2.5 rounded-full bg-navy px-6 py-3 text-xs font-semibold uppercase tracking-label tracking-[0.16em] text-white transition hover:bg-midnight"
+      >
+        <span id="article-dialog-cta-label"></span>
+        <span aria-hidden="true">↗</span>
+      </a>
+    </div>
+  </div>
+</dialog>

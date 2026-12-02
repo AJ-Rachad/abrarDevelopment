@@ -1,0 +1,28 @@
+---
+import { PROJECT_LOGOS, type ProjectKey } from '../data/projects';
+
+interface Props {
+  project: ProjectKey | 'yacoub-bl';
+  alt: string;
+  class?: string;
+  invertOnDark?: boolean;
+}
+
+const { project, alt, class: className = 'h-10 w-auto', invertOnDark = false } = Astro.props;
+const base = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
+const src = `${base}${PROJECT_LOGOS[project]}`;
+---
+
+<img
+  src={src}
+  alt={alt}
+  class:list={[
+    'object-contain',
+    invertOnDark && 'brightness-0 invert',
+    className,
+  ]}
+  loading="lazy"
+  decoding="async"
+/>

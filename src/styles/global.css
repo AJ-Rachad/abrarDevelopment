@@ -1,0 +1,97 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #1B1B37;
+  --color-midnight: #0B1734;
+  --color-navy-elevated: #132347;
+  --color-white: #FFFFFF;
+  --color-mist: #F4F7FA;
+  --color-slate: #687A88;
+  --color-sky: #A4B6C4;
+  --color-hairline: #C6A46A;
+
+  --font-display: "Cormorant Garamond", "Amiri", Georgia, serif;
+  --font-sans: "Manrope Variable", "IBM Plex Sans Arabic", system-ui, sans-serif;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+:root {
+  --scene-bg: var(--color-midnight);
+  --scene-fg: var(--color-white);
+}
+
+html {
+  scroll-behavior: auto;
+  background-color: var(--color-midnight);
+}
+
+body {
+  background-color: var(--scene-bg);
+  color: var(--scene-fg);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Arabic RTL typography tuning */
+:lang(ar) {
+  --font-display: "Amiri", serif;
+  --font-sans: "IBM Plex Sans Arabic", system-ui, sans-serif;
+}
+
+:lang(ar) .tracking-label {
+  letter-spacing: 0 !important;
+  text-transform: none;
+}
+
+/* Signature Abrar Arch mask (--arch: 0 = arch window -> 1 = full-bleed) */
+.arch-mask {
+  clip-path: inset(
+    calc((1 - var(--arch, 1)) * 12%)
+    calc((1 - var(--arch, 1)) * 20%)
+    0
+    round
+    calc((1 - var(--arch, 1)) * 42vw)
+    calc((1 - var(--arch, 1)) * 42vw)
+    0
+    0
+  );
+  will-change: clip-path;
+}
+
+.arch-card {
+  border-radius: 999px 999px 1rem 1rem;
+}
+
+/* Subtle architectural grain overlay */
+.grain-overlay {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+  pointer-events: none;
+}
+
+/* Focus rings */
+:focus-visible {
+  outline: 2px solid #A4B6C4;
+  outline-offset: 3px;
+}
+
+/* Reduced motion & no-JS safety */
+@media (prefers-reduced-motion: reduce) {
+  .arch-mask {
+    --arch: 1 !important;
+    clip-path: none !important;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+html.no-js [data-reveal] {
+  opacity: 1 !important;
+  transform: none !important;
+}

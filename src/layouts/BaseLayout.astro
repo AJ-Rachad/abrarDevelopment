@@ -1,0 +1,141 @@
+---
+import '../styles/global.css';
+import '@fontsource-variable/manrope';
+import '@fontsource/cormorant-garamond/300.css';
+import '@fontsource/cormorant-garamond/400.css';
+import '@fontsource/cormorant-garamond/600.css';
+import '@fontsource/cormorant-garamond/400-italic.css';
+import '@fontsource/amiri/400.css';
+import '@fontsource/amiri/700.css';
+import '@fontsource/ibm-plex-sans-arabic/400.css';
+import '@fontsource/ibm-plex-sans-arabic/500.css';
+import '@fontsource/ibm-plex-sans-arabic/600.css';
+
+import { ClientRouter } from 'astro:transitions';
+import type { Locale } from '../i18n/types';
+import { dirFor, getDict, localePath } from '../i18n';
+import { COMPANY_INFO } from '../data/projects';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const dict = getDict(locale);
+const dir = dirFor(locale);
+
+const gtmId = import.meta.env.PUBLIC_GTM_ID || 'GTM-PLACEHOLDER';
+const metaPixelId = import.meta.env.PUBLIC_META_PIXEL_ID || 'PIXEL-PLACEHOLDER';
+const baseUrl = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
+const canonicalUrl = new URL(localePath(locale), Astro.site ?? 'https://www.abrardevelopment.com').toString();
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'RealEstateAgent',
+  name: COMPANY_INFO.name,
+  url: 'https://www.abrardevelopment.com',
+  telephone: '+212522787661',
+  email: COMPANY_INFO.email,
+  foundingDate: '2007',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'Lotissement la Colline, Lot N° 11, Sidi Maarouf',
+    addressLocality: 'Casablanca',
+    addressCountry: 'MA',
+  },
+  sameAs: Object.values(COMPANY_INFO.socials),
+};
+---
+
+<!doctype html>
+<html lang={locale} dir={dir} class="no-js">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{dict.meta.title}</title>
+    <meta name="description" content={dict.meta.description} />
+    <link rel="icon" type="image/svg+xml" href={`${baseUrl}favicon.svg`} />
+    <link rel="canonical" href={canonicalUrl} />
+
+    <!-- Hreflang Alternates -->
+    <link rel="alternate" hreflang="fr" href="https://www.abrardevelopment.com/" />
+    <link rel="alternate" hreflang="en" href="https://www.abrardevelopment.com/en/" />
+    <link rel="alternate" hreflang="ar" href="https://www.abrardevelopment.com/ar/" />
+    <link rel="alternate" hreflang="x-default" href="https://www.abrardevelopment.com/" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={dict.meta.title} />
+    <meta property="og:description" content={dict.meta.description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:locale" content={locale === 'ar' ? 'ar_MA' : locale === 'en' ? 'en_US' : 'fr_FR'} />
+
+    <!-- JSON-LD Organization -->
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
+    <ClientRouter />
+
+    <!-- Google Tag Manager (guarded by PUBLIC_GTM_ID) -->
+    <script is:inline define:vars={{ gtmId }}>
+      if (gtmId && gtmId !== 'GTM-PLACEHOLDER') {
+        window.dataLayer = window.dataLayer || [];
+        (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+        new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+        j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+        'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+        })(window,document,'script','dataLayer',gtmId);
+      }
+    </script>
+
+    <!-- Meta Pixel (guarded by PUBLIC_META_PIXEL_ID) -->
+    <script is:inline define:vars={{ metaPixelId }}>
+      if (metaPixelId && metaPixelId !== 'PIXEL-PLACEHOLDER') {
+        !function(f,b,e,v,n,t,s)
+        {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+        n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+        if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+        n.queue=[];t=b.createElement(e);t.async=!0;
+        t.src=v;s=b.getElementsByTagName(e)[0];
+        s.parentNode.insertBefore(t,s)}(window,document,'script',
+        'https://connect.facebook.net/en_US/fbevents.js');
+        fbq('init', metaPixelId);
+        fbq('track', 'PageView');
+      }
+    </script>
+  </head>
+  <body class="antialiased selection:bg-navy selection:text-white">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:start-4 focus:z-[100] focus:rounded-lg focus:bg-navy focus:px-4 focus:py-2 focus:text-white"
+    >
+      Skip to content
+    </a>
+
+    <!-- Subtle architectural grain -->
+    <div class="grain-overlay fixed inset-0 z-[90]" aria-hidden="true"></div>
+
+    <!-- Custom Desktop Cursor -->
+    <div
+      id="abrar-cursor"
+      class="pointer-events-none fixed top-0 left-0 z-[95] hidden lg:flex items-center justify-center rounded-full border border-white/60 bg-navy/20 backdrop-blur-xs transition-transform duration-150"
+      style="width: 36px; height: 36px; transform: translate3d(-100px, -100px, 0);"
+      aria-hidden="true"
+    >
+      <span id="abrar-cursor-label" class="text-[9px] font-semibold uppercase tracking-widest text-white opacity-0"></span>
+    </div>
+
+    <slot />
+
+    <script>
+      import { initMotion } from '../scripts/motion';
+      import { initOutboundLinks } from '../scripts/outbound';
+
+      document.addEventListener('astro:page-load', () => {
+        initOutboundLinks();
+        initMotion();
+      });
+    </script>
+  </body>
+</html>

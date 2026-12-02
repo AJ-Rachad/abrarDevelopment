@@ -1,0 +1,47 @@
+---
+import type { Dict } from '../i18n/types';
+
+interface Props {
+  dict: Dict;
+}
+
+const { dict } = Astro.props;
+---
+
+<section
+  id="figures"
+  data-scene="#F4F7FA"
+  data-scene-fg="#1B1B37"
+  class="border-y border-navy/10 bg-mist py-20 text-navy lg:py-24"
+>
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="mb-12 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+      <div>
+        <span class="tracking-label text-xs font-semibold uppercase tracking-[0.24em] text-slate">
+          {dict.figures.eyebrow}
+        </span>
+        <h2 class="mt-2 font-display text-3xl font-light text-navy sm:text-4xl">
+          {dict.figures.title}
+        </h2>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-2 gap-8 lg:grid-cols-4">
+      {dict.figures.items.map((item) => (
+        <div class="border-s border-navy/15 ps-5 sm:ps-6">
+          <div class="font-display text-4xl font-semibold text-midnight sm:text-5xl lg:text-6xl" dir="ltr">
+            {item.prefix && <span>{item.prefix}</span>}
+            <span class="figure-counter" data-target={item.value.replace(/\s|,/g, '')}>
+              {item.value}
+            </span>
+            {item.suffix && <span class="text-2xl sm:text-3xl">{item.suffix}</span>}
+          </div>
+          <p class="mt-2 text-xs font-semibold uppercase tracking-label tracking-[0.16em] text-navy">
+            {item.label}
+          </p>
+          <p class="mt-1 text-xs text-slate">{item.note}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

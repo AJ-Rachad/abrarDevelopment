@@ -1,0 +1,33 @@
+---
+import type { Dict } from '../i18n/types';
+
+interface Props {
+  dict: Dict;
+}
+
+const { dict } = Astro.props;
+---
+
+<section
+  data-scene="#FFFFFF"
+  data-scene-fg="#1B1B37"
+  class="border-t border-navy/10 bg-white py-20 text-navy lg:py-28"
+>
+  <div class="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
+    <span class="tracking-label text-xs font-semibold uppercase tracking-[0.25em] text-slate">
+      {dict.president.eyebrow}
+    </span>
+
+    <blockquote class="mt-8 font-display text-3xl font-light italic leading-[1.35] text-midnight sm:text-4xl lg:text-5xl">
+      {dict.president.quote}
+    </blockquote>
+
+    <div class="mt-8 flex flex-col items-center">
+      <div class="mb-4 h-px w-12 bg-navy/25"></div>
+      <p class="font-display text-2xl font-semibold text-navy">{dict.president.name}</p>
+      <p class="mt-1 text-xs uppercase tracking-label tracking-[0.2em] text-slate">
+        {dict.president.role}
+      </p>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,18 @@
+---
+import BrandLogo from './BrandLogo.astro';
+---
+
+<div
+  id="abrar-preloader"
+  class="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-midnight text-white transition-opacity duration-700"
+  aria-hidden="true"
+>
+  <div class="relative flex flex-col items-center gap-6 px-6">
+    <BrandLogo id="preloader-logo" class="h-14 sm:h-20 w-auto text-white" />
+    <div class="flex items-center gap-3">
+      <span class="h-px w-10 bg-sky/40"></span>
+      <span id="preloader-percent" class="font-display text-xl tracking-[0.25em] text-sky">00</span>
+      <span class="h-px w-10 bg-sky/40"></span>
+    </div>
+  </div>
+</div>
